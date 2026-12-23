@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Gateway v0.2.1 — Live Multi-Pool Telemetry</title>
+<style>
+  :root {
+    --bg: #06070a;
+    --bg-elev: #0c0f16;
+    --panel: rgba(15, 19, 28, 0.88);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(212, 175, 122, 0.24);
+    --text: #eceff4;
+    --muted: #8b93a6;
+    --gold: #d4af7a;
+    --silver: #cbd5e1;
+    --green: #6ee7b7;
+    --red: #f87171;
+    --amber: #e5a93c;
+    --accent: #93c5fd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(212, 175, 122, 0.07), transparent 60%),
+      radial-gradient(900px 500px at 88% 0%, rgba(147, 197, 253, 0.05), transparent 55%),
+      linear-gradient(180deg, #06070a 0%, #0b0e14 100%);
+    color: var(--text);
+    padding: 32px 40px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 26px;
+  }
+  .header h1 {
+    font-size: 23px; font-weight: 600; letter-spacing: 0.01em;
+    background: linear-gradient(90deg, #f8fafc 0%, #d4af7a 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header .sub { color: var(--muted); font-size: 12.5px; margin-top: 5px; letter-spacing: 0.01em; }
+  .badge {
+    padding: 6px 15px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .badge-pass {
+    background: rgba(110, 231, 183, 0.10); color: var(--green);
+    border: 1px solid rgba(110, 231, 183, 0.32);
+  }
+  .badge-fail {
+    background: rgba(248, 113, 113, 0.12); color: var(--red);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 24px; }
+  .kpi {
+    background: linear-gradient(180deg, rgba(20, 24, 35, 0.92) 0%, rgba(11, 14, 20, 0.94) 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .kpi .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+  .kpi .val { font-size: 24px; font-weight: 600; margin-top: 7px; font-variant-numeric: tabular-nums; }
+  .kpi .hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+  .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .panel {
+    background: linear-gradient(180deg, rgba(17, 21, 30, 0.90) 0%, rgba(10, 13, 19, 0.94) 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+  .panel h2 {
+    font-size: 13px; font-weight: 600; margin-bottom: 15px; color: #e8ecf3;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 94px; align-items: center; gap: 12px; margin-bottom: 11px; font-size: 13px; }
+  .bar-label { display: flex; align-items: center; gap: 8px; font-weight: 500; color: #dce2ec; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .bar-track { height: 9px; background: rgba(255, 255, 255, 0.05); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; opacity: 0.92; }
+  .bar-val { text-align: right; font-variant-numeric: tabular-nums; color: #e2e8f0; }
+  .wip-card { margin-bottom: 13px; }
+  .wip-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: #d8dee9; }
+  .wip-track { height: 7px; background: rgba(255, 255, 255, 0.05); border-radius: 6px; overflow: hidden; }
+  .wip-fill { height: 100%; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    text-align: left; color: var(--muted); font-weight: 600; padding: 9px 10px;
+    border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); vertical-align: middle; color: #dce2ec; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #d4af7a; }
+  .pill { padding: 2px 9px; border-radius: 999px; border: 1px solid; font-size: 11px; font-weight: 600; }
+  .st { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.02em; }
+  .st-done { background: rgba(110, 231, 183, 0.11); color: var(--green); border: 1px solid rgba(110, 231, 183, 0.25); }
+  .st-work { background: rgba(147, 197, 253, 0.11); color: var(--accent); border: 1px solid rgba(147, 197, 253, 0.25); }
+  .event-row { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.045); font-size: 12.5px; }
+  .ev-tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap; letter-spacing: 0.04em; }
+  .ev-block { background: rgba(248, 113, 113, 0.14); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.28); }
+  .ev-fallback { background: rgba(229, 169, 60, 0.14); color: var(--amber); border: 1px solid rgba(229, 169, 60, 0.28); }
+  .ev-cool { background: rgba(147, 197, 253, 0.14); color: var(--accent); border: 1px solid rgba(147, 197, 253, 0.28); }
+  .ev-ok { background: rgba(110, 231, 183, 0.12); color: var(--green); border: 1px solid rgba(110, 231, 183, 0.26); }
+  .muted { color: var(--muted); }
+  .footer { margin-top: 22px; font-size: 11.5px; color: var(--muted); text-align: right; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Agent Gateway v0.2.1 — Live Multi-Pool Telemetry</h1>
+      <div class="sub">Zero-dependency A2A Ledger · TokenGuard · 50% RatchetGate · Mechanical Override Verifier · Generated 2026-12-23 21:11:59</div>
+    </div>
+    <span class="badge badge-pass">AUDIT PASS</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">True Non-Subagent Share</div>
+      <div class="val" style="color:var(--green)">80.0%</div>
+      <div class="hint">8 / 10 (target &ge; 50%)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Ledger + Bare Spawns</div>
+      <div class="val">10 <span class="muted" style="font-size:15px">+0</span></div>
+      <div class="hint">Denominator = 10</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">50% Ratchet Gate</div>
+      <div class="val" style="font-size:16px;color:#34d399;margin-top:11px">OPEN (>=50%)</div>
+      <div class="hint">Window 10 · min 4</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Override Verification</div>
+      <div class="val">0<span class="muted" style="font-size:15px">/1</span></div>
+      <div class="hint">1 rejected mechanically</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">In-Flight WIP</div>
+      <div class="val">0</div>
+      <div class="hint">Little's Law capped</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Median Cycle Time</div>
+      <div class="val">13.0s</div>
+      <div class="hint">Max pool: api (40.0%)</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>Multi-Pool Dispatch Distribution</h2>
+      <div class="bar-row"><div class="bar-label"><span class="dot" style="background:#d4af7a"></span>api</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#d4af7a"></div></div><div class="bar-val">4 <span class="muted">(40.0%)</span></div></div><div class="bar-row"><div class="bar-label"><span class="dot" style="background:#c4b5fd"></span>worktree</div><div class="bar-track"><div class="bar-fill" style="width:75.0%;background:#c4b5fd"></div></div><div class="bar-val">3 <span class="muted">(30.0%)</span></div></div><div class="bar-row"><div class="bar-label"><span class="dot" style="background:#e5a93c"></span>subagent</div><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#e5a93c"></div></div><div class="bar-val">2 <span class="muted">(20.0%)</span></div></div><div class="bar-row"><div class="bar-label"><span class="dot" style="background:#93c5fd"></span>remote</div><div class="bar-track"><div class="bar-fill" style="width:25.0%;background:#93c5fd"></div></div><div class="bar-val">1 <span class="muted">(10.0%)</span></div></div><div class="bar-row"><div class="bar-label"><span class="dot" style="background:#e2b4bd"></span>browser</div><div class="bar-track"><div class="bar-fill" style="width:0.0%;background:#e2b4bd"></div></div><div class="bar-val">0 <span class="muted">(0.0%)</span></div></div><div class="bar-row"><div class="bar-label"><span class="dot" style="background:#86efac"></span>peer</div><div class="bar-track"><div class="bar-fill" style="width:0.0%;background:#86efac"></div></div><div class="bar-val">0 <span class="muted">(0.0%)</span></div></div>
+    </div>
+    <div class="panel">
+      <h2>Little's Law WIP Capacity Watermarks</h2>
+      <div class="wip-card"><div class="wip-head"><span>remote</span><span style="color:#34d399;font-weight:600">0/4 · HEALTHY</span></div><div class="wip-track"><div class="wip-fill" style="width:0.0%;background:#34d399"></div></div></div><div class="wip-card"><div class="wip-head"><span>api</span><span style="color:#34d399;font-weight:600">0/3 · HEALTHY</span></div><div class="wip-track"><div class="wip-fill" style="width:0.0%;background:#34d399"></div></div></div><div class="wip-card"><div class="wip-head"><span>subagent</span><span style="color:#34d399;font-weight:600">0/5 · HEALTHY</span></div><div class="wip-track"><div class="wip-fill" style="width:0.0%;background:#34d399"></div></div></div><div class="wip-card"><div class="wip-head"><span>peer</span><span style="color:#34d399;font-weight:600">0/2 · HEALTHY</span></div><div class="wip-track"><div class="wip-fill" style="width:0.0%;background:#34d399"></div></div></div><div class="wip-card"><div class="wip-head"><span>browser</span><span style="color:#34d399;font-weight:600">0/2 · HEALTHY</span></div><div class="wip-track"><div class="wip-fill" style="width:0.0%;background:#34d399"></div></div></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:24px">
+    <h2>Hard Gates, Override Verification, Bare-Spawn Blocks &amp; Cooldowns</h2>
+    <div class="event-row"><span class="ev-tag ev-fallback">FALLBACK</span><span>P5 Parallel Refactor (Fallback Demo): primary remote/worker-node-1/model-flash hit memory/rate limit -&gt; cooled down until 2026-12-23 10:06:40, routed to worktree/worktree-runner/model-pro</span></div><div class="event-row"><span class="ev-tag ev-block">GATE BLOCK</span><span>independent_audit_gate: audit/independent tasks cannot run exclusively on host subagent without an explicit --override-reason; route to api or peer pool</span></div><div class="event-row"><span class="ev-tag ev-block">GATE BLOCK</span><span>OVERRIDE_POOL_ACTUALLY_HEALTHY: live health() probe confirmed external pool(s) [&#x27;api&#x27;] are healthy with no active cooldown receipt; route to api instead</span></div><div class="event-row"><span class="ev-tag ev-block">OVERRIDE:OVERRIDE_POOL_ACTUALLY_HEALTHY</span><span>OVERRIDE_POOL_ACTUALLY_HEALTHY: live health() probe confirmed external pool(s) [&#x27;api&#x27;] are healthy with no active cooldown receipt; route to api instead <span class="muted">(tpl-dc5494664adc581a)</span></span></div><div class="event-row"><span class="ev-tag ev-cool">COOLDOWN</span><span><code>remote/worker-node-1/model-flash</code> skipped until 2026-12-23 10:06:40</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent A2A Dispatch Ledger Entries</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Title</th><th>Pool</th><th>Model</th><th>Kind</th><th>A2A State</th><th>Verification Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>dsp-0bb11256</code></td><td>P10 Cross-Vendor Cost Audit</td><td><span class="pill" style="border-color:#d4af7a;color:#d4af7a">api</span></td><td><code>model-reasoner</code></td><td>audit</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://api/model-reasoner/dsp-0bb11256 exit 0</td></tr><tr><td><code>dsp-5b1562fe</code></td><td>P9 Remote Repo Release Ops</td><td><span class="pill" style="border-color:#c4b5fd;color:#c4b5fd">worktree</span></td><td><code>model-pro</code></td><td>ops</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://worktree/model-pro/dsp-5b1562fe exit 0</td></tr><tr><td><code>dsp-c3309f22</code></td><td>P8 Developer Onboarding Guide</td><td><span class="pill" style="border-color:#e5a93c;color:#e5a93c">subagent</span></td><td><code>model-main</code></td><td>teaching</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://subagent/model-main/dsp-c3309f22 exit 0</td></tr><tr><td><code>dsp-c482aa7f</code></td><td>P7 Context-Heavy Synthesis</td><td><span class="pill" style="border-color:#e5a93c;color:#e5a93c">subagent</span></td><td><code>model-main</code></td><td>research</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://subagent/model-main/dsp-c482aa7f exit 0</td></tr><tr><td><code>dsp-653b6874</code></td><td>P6 Frontend Component Spec</td><td><span class="pill" style="border-color:#c4b5fd;color:#c4b5fd">worktree</span></td><td><code>model-pro</code></td><td>frontend</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://worktree/model-pro/dsp-653b6874 exit 0</td></tr><tr><td><code>dsp-00c14d8b</code></td><td>P5 Parallel Refactor (Fallback Demo)</td><td><span class="pill" style="border-color:#c4b5fd;color:#c4b5fd">worktree</span></td><td><code>model-pro</code></td><td>code</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://worktree/model-pro/dsp-00c14d8b exit 0</td></tr><tr><td><code>dsp-0fba5e0c</code></td><td>P4 Bulk Data Normalization</td><td><span class="pill" style="border-color:#93c5fd;color:#93c5fd">remote</span></td><td><code>model-flash</code></td><td>data</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://remote/model-flash/dsp-0fba5e0c exit 0</td></tr><tr><td><code>dsp-9e222e50</code></td><td>P3 External Research Brief</td><td><span class="pill" style="border-color:#d4af7a;color:#d4af7a">api</span></td><td><code>model-reasoner</code></td><td>research</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://api/model-reasoner/dsp-9e222e50 exit 0</td></tr><tr><td><code>dsp-1adb913f</code></td><td>P2 Media Banner Generation</td><td><span class="pill" style="border-color:#d4af7a;color:#d4af7a">api</span></td><td><code>model-reasoner</code></td><td>media</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://api/model-reasoner/dsp-1adb913f exit 0</td></tr><tr><td><code>dsp-afbec066</code></td><td>P1 Independent Security Audit</td><td><span class="pill" style="border-color:#d4af7a;color:#d4af7a">api</span></td><td><code>model-reasoner</code></td><td>audit</td><td><span class="st st-done">TASK_STATE_COMPLETED</span></td><td class="muted">mock://api/model-reasoner/dsp-afbec066 exit 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">Agent Gateway v0.2.1 · Standalone static telemetry report</div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+{
+  "deployments": [
+    {
+      "pool": "api",
+      "model": "model-reasoner",
+      "provider": "provider-a",
+      "order": 1,
+      "cost": 0,
+      "latency_s": 3,
+      "caps": [
+        "independent",
+        "external-model",
+        "audit",
+        "cheap-bulk",
+        "quota-expiring",
+        "vision"
+      ],
+      "kinds": {
+        "audit": 4,
+        "media": 2,
+        "research": 1,
+        "data": 1
+      }
+    },
+    {
+      "pool": "api",
+      "model": "model-fast",
+      "provider": "provider-b",
+      "order": 2,
+      "cost": 0,
+      "latency_s": 4,
+      "caps": [
+        "independent",
+        "external-model",
+        "audit",
+        "cheap-bulk"
+      ],
+      "kinds": {
+        "audit": 3,
+        "research": 2,
+        "data": 2
+      }
+    },
+    {
+      "pool": "remote",
+      "model": "model-flash",
+      "provider": "worker-node-1",
+      "order": 1,
+      "cost": 0,
+      "latency_s": 180,
+      "caps": [
+        "remote-repo",
+        "remote-env",
+        "gui",
+        "local-hardware",
+        "long-running",
+        "code",
+        "cheap-bulk"
+      ],
+      "kinds": {
+        "code": 5,
+        "frontend": 5,
+        "design": 3,
+        "ops": 4,
+        "data": 2
+      }
+    },
+    {
+      "pool": "remote",
+      "model": "model-pro",
+      "provider": "worker-node-1",
+      "order": 2,
+      "cost": 0,
+      "latency_s": 240,
+      "caps": [
+        "remote-repo",
+        "remote-env",
+        "gui",
+        "local-hardware",
+        "long-running",
+        "code"
+      ],
+      "kinds": {
+        "code": 5,
+        "frontend": 5,
+        "design": 4,
+        "ops": 3
+      }
+    },
+    {
+      "pool": "worktree",
+      "model": "model-pro",
+      "provider": "worktree-runner",
+      "order": 1,
+      "cost": 0,
+      "latency_s": 240,
+      "caps": [
+        "remote-repo",
+        "parallel",
+        "code",
+        "long-running"
+      ],
+      "kinds": {
+        "code": 3,
+        "frontend": 3,
+        "design": 2
+      }
+    },
+    {
+      "pool": "worktree",
+      "model": "model-flash",
+      "provider": "worktree-runner",
+      "order": 2,
+      "cost": 0,
+      "latency_s": 180,
+      "caps": [
+        "parallel",
+        "cheap-bulk",
+        "code"
+      ],
+      "kinds": {
+        "code": 2,
+        "research": 1,
+        "data": 2,
+        "ops": 2
+      }
+    },
+    {
+      "pool": "worktree",
+      "model": "model-critic",
+      "provider": "provider-c",
+      "order": 1,
+      "cost": 1,
+      "latency_s": 120,
+      "caps": [
+        "independent",
+        "external-model",
+        "audit"
+      ],
+      "kinds": {
+        "audit": 3,
+        "research": 1
+      }
+    },
+    {
+      "pool": "subagent",
+      "model": "model-main",
+      "provider": "host-runtime",
+      "order": 1,
+      "cost": 2,
+      "latency_s": 60,
+      "caps": [
+        "context-heavy",
+        "synthesis",
+        "parallel",
+        "research",
+        "teaching",
+        "code"
+      ],
+      "kinds": {
+        "research": 3,
+        "teaching": 3,
+        "design": 1,
+        "code": 1,
+        "frontend": 1,
+        "data": 1
+      }
+    },
+    {
+      "pool": "browser",
+      "model": "model-main",
+      "provider": "browser-cdp",
+      "order": 1,
+      "cost": 2,
+      "latency_s": 180,
+      "caps": [
+        "logged-in-browser",
+        "gui"
+      ],
+      "kinds": {
+        "browser": 5
+      }
+    },
+    {
+      "pool": "peer",
+      "model": "peer-alpha",
+      "provider": "peer-mesh",
+      "order": 2,
+      "cost": 0,
+      "latency_s": 300,
+      "caps": [
+        "independent",
+        "audit",
+        "cheap-bulk",
+        "parallel"
+      ],
+      "kinds": {
+        "audit": 2
+      }
+    },
+    {
+      "pool": "peer",
+      "model": "peer-beta",
+      "provider": "peer-mesh",
+      "order": 1,
+      "cost": 0,
+      "latency_s": 180,
+      "caps": [
+        "synthesis",
+        "parallel",
+        "research",
+        "teaching"
+      ],
+      "kinds": {
+        "research": 2,
+        "teaching": 2,
+        "code": 1,
+        "data": 1
+      }
+    }
+  ]
+}

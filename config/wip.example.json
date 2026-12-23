@@ -1,0 +1,12 @@
+{
+  "limits": {
+    "remote": 4,
+    "api": 3,
+    "subagent": 5,
+    "peer": 2,
+    "browser": 2
+  },
+  "buckets": {
+    "worktree": "remote"
+  }
+}

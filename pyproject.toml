@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-gateway"
+version = "0.2.1"
+description = "Friction-reversing multi-pool dispatch gateway for AI agents — equal-weight routing, hard gates, Little's Law WIP caps, A2A ledger, and MCP/A2A adapters."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Agent Gateway Contributors"}
+]
+keywords = ["ai-agents", "multi-agent", "routing", "a2a", "mcp", "orchestration", "wip-limits"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agent-gateway = "dispatch_gateway.cli:main"
+dispatch-gateway = "dispatch_gateway.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gjx55067hhh/agent-gateway"
+Repository = "https://github.com/gjx55067hhh/agent-gateway"
+Issues = "https://github.com/gjx55067hhh/agent-gateway/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

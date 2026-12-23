@@ -1,0 +1,127 @@
+{
+  "packs": {
+    "code": {
+      "title": "Code Execution Pack",
+      "required_markers": [
+        "PACK:code",
+        "verification"
+      ],
+      "checklist": [
+        "Run unit tests and record exit code 0",
+        "Keep changes scoped to the target repository",
+        "Record git commit SHA or diff summary in evidence"
+      ],
+      "recommended_pool": "remote / worktree"
+    },
+    "frontend": {
+      "title": "Frontend UI Pack",
+      "required_markers": [
+        "PACK:frontend",
+        "verification"
+      ],
+      "checklist": [
+        "Verify responsive desktop and mobile layouts",
+        "Capture rendered screenshot or DOM check evidence",
+        "Ensure zero console errors on load"
+      ],
+      "recommended_pool": "remote / worktree"
+    },
+    "audit": {
+      "title": "Independent Audit Pack",
+      "required_markers": [
+        "PACK:audit",
+        "independent"
+      ],
+      "checklist": [
+        "Route to an external model or peer (never host-only subagent)",
+        "Include reproducible evidence pointers for every finding",
+        "Separate confirmed defects from hypotheses"
+      ],
+      "recommended_pool": "api / peer"
+    },
+    "research": {
+      "title": "Research & Synthesis Pack",
+      "required_markers": [
+        "PACK:research",
+        "sources"
+      ],
+      "checklist": [
+        "Cite primary sources with dates",
+        "Distinguish verified facts from estimates"
+      ],
+      "recommended_pool": "api / subagent"
+    },
+    "data": {
+      "title": "Data Acquisition & Pipeline Pack",
+      "required_markers": [
+        "PACK:data",
+        "verification"
+      ],
+      "checklist": [
+        "Validate row counts and schema integrity",
+        "Document data channel and retry behavior"
+      ],
+      "recommended_pool": "remote / api"
+    },
+    "ops": {
+      "title": "Operations & Deployment Pack",
+      "required_markers": [
+        "PACK:ops",
+        "rollback"
+      ],
+      "checklist": [
+        "Check resource headroom before execution",
+        "Verify health check endpoint and rollback path"
+      ],
+      "recommended_pool": "remote"
+    },
+    "browser": {
+      "title": "Authenticated Browser Pack",
+      "required_markers": [
+        "PACK:browser",
+        "session"
+      ],
+      "checklist": [
+        "Use CDP browser pool for logged-in sessions only",
+        "Capture final state URL or screenshot evidence"
+      ],
+      "recommended_pool": "browser"
+    },
+    "design": {
+      "title": "Design & Architecture Pack",
+      "required_markers": [
+        "PACK:design",
+        "deliverable"
+      ],
+      "checklist": [
+        "Deliver concrete interface contract or diagram",
+        "List trade-offs and non-goals explicitly"
+      ],
+      "recommended_pool": "remote / worktree"
+    },
+    "media": {
+      "title": "Media Generation Pack",
+      "required_markers": [
+        "PACK:media",
+        "deliverable"
+      ],
+      "checklist": [
+        "Verify output dimensions, format, and file size",
+        "Prefer expiring external API quota first"
+      ],
+      "recommended_pool": "api"
+    },
+    "teaching": {
+      "title": "Teaching & Explanation Pack",
+      "required_markers": [
+        "PACK:teaching",
+        "examples"
+      ],
+      "checklist": [
+        "Include concrete runnable examples",
+        "Verify accuracy of all commands and outputs"
+      ],
+      "recommended_pool": "subagent / peer"
+    }
+  }
+}
