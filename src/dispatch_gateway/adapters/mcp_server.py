@@ -1,6 +1,6 @@
 """Lightweight zero-dependency JSON-RPC 2.0 / MCP stdio server wrapper.
 
-Exposes Agent Gateway operations as standard MCP tools:
+Exposes Agent Ratchet operations as standard MCP tools:
   - dispatch_run           (1-call zero-friction auto-classified execution)
   - dispatch_verify_token  (single-use TokenGuard verification)
   - dispatch_status        (live true non-subagent share, ratchet, WIP, overrides)
@@ -385,7 +385,7 @@ class McpServer:
             if method == "initialize":
                 result: Any = {
                     "protocolVersion": "2025-06-18",
-                    "serverInfo": {"name": "agent-gateway", "version": "0.2.1"},
+                    "serverInfo": {"name": "agent-ratchet", "version": "0.2.1"},
                     "capabilities": {"tools": {}},
                 }
             elif method == "tools/list":

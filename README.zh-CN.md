@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Agent Gateway Banner" width="100%" />
+  <img src="assets/banner.png" alt="Agent Ratchet Banner" width="100%" />
 </p>
 
-<h1 align="center">Agent Gateway</h1>
+<h1 align="center">Agent Ratchet</h1>
 
 <p align="center">
   <strong>专为 AI Agent 打造的摩擦反转多池调度网关：<code>TokenGuard</code> 裸派门禁、50% 棘轮硬门 <code>RatchetGate</code>、故障理由机械探活 <code>OverrideVerifier</code>、Little 定律 WIP 并发上限、A2A 状态机账本与 1-Call 零参数极速派工。</strong>
@@ -18,7 +18,7 @@
 
 ---
 
-## 为什么需要 Agent Gateway？
+## 为什么需要 Agent Ratchet？
 
 当 AI Agent 直接裸调 `spawn` 只需 **1 步**，而走外部 API、远程 SSH 工作机、Git Worktree、浏览器或同行 Agent 需要 **5–9 步** 时，**摩擦差永远会击败书面规则**。
 
@@ -46,7 +46,7 @@
 | **44 次裸派**绕过网关直接 `spawn` | **`TokenGuard` 裸派门禁**：仅网关批准 `subagent` 时签发 HMAC-SHA256 账本绑定一次性令牌（`dg_tok_<payload>.<sig>`）；提供 `PreToolUse` 钩子（退出码 `2`）与 MCP 代理拦截无令牌裸派并写入 `bare-spawns.jsonl` *（详见下方前置条件）* | `token_guard.py`、`ledger.py`、`examples/hooks/pre_spawn_guard.py`、`examples/hooks/mcp_spawn_proxy.py` |
 | **19/53 强选 `subagent`**（`kind`/`needs` 博弈） | **50% 棘轮硬门 `RatchetGate` + 反博弈路由**：真实占比 < 50% 时硬拒新 `subagent`（`RATCHET_GATE_BLOCKED`）；滚动占比 >= 40% 动态扣分；`INVALID_KIND` 与 `needs` 博弈惩罚 | `gates.py`、`router.py` |
 | **模板化 / 虚假故障 `override`** 沿用全天 | **机械探活 `OverrideVerifier`**：要求 15 分钟内冷却/失败回执或实时 `pool.health()` 探活失败（池健康直接拒单 `OVERRIDE_POOL_ACTUALLY_HEALTHY`）；24h 模板指纹去重（`OVERRIDE_TEMPLATE_REUSE_BLOCKED`）与过期日期拦截 | `override_verifier.py`、`dashboard.py` |
-| **外部池 5–9 步摩擦** vs. 1 步裸调 `spawn` | **零参数 1-Call 体验**：零 LLM 确定性中英双语 `PromptClassifier`（覆盖 `修这个bug`、`修复登录报错` 等中文短指令），支持 `agent-gateway run "<prompt>"` 与 MCP `dispatch_run(prompt="...")` | `classifier.py`、`cli.py`、`adapters/mcp_server.py` |
+| **外部池 5–9 步摩擦** vs. 1 步裸调 `spawn` | **零参数 1-Call 体验**：零 LLM 确定性中英双语 `PromptClassifier`（覆盖 `修这个bug`、`修复登录报错` 等中文短指令），支持 `agent-ratchet run "<prompt>"` 与 MCP `dispatch_run(prompt="...")` | `classifier.py`、`cli.py`、`adapters/mcp_server.py` |
 
 ### `TokenGuard` 部署前置条件
 
@@ -59,17 +59,17 @@
 
 ```bash
 # 1. 安装（Python >= 3.10，零第三方运行依赖）
-pip install -e .
+pip install agent-ratchet
 
 # 2. 运行 10 任务零密钥仿真并生成独立 HTML 遥测看板
-agent-gateway demo --out examples/demo_report.html
+agent-ratchet demo --out examples/demo_report.html
 
 # 3. 1-Call 零参数极速派工（非 demo 模式下需显式传入 --allow-mock 启用模拟池）
-agent-gateway run --allow-mock "修这个bug" --json
-agent-gateway run --allow-mock "抓取 20 个商品页并提取价格到 CSV" --json
+agent-ratchet run --allow-mock "修这个bug" --json
+agent-ratchet run --allow-mock "抓取 20 个商品页并提取价格到 CSV" --json
 
 # 4. 运行内置端到端自检
-agent-gateway self-test
+agent-ratchet self-test
 ```
 
 > **`MockPoolAdapter` 生产安全保护**：`MockPoolAdapter.health()` 恒定返回健康，若误用于生产环境会导致 `OverrideVerifier` 误拒真实故障覆盖。v0.2.1 起在非 demo/生产运行模式下**默认禁用模拟池**，仅在显式传入 `allow_mock=True`、`--allow-mock` 或设置 `DISPATCH_GATEWAY_ALLOW_MOCK=1` 时启用，并同时输出 `RuntimeWarning` 与 `stderr` 启动警告。
@@ -92,5 +92,5 @@ agent-gateway self-test
 ## 实时遥测仪表盘
 
 <p align="center">
-  <img src="assets/dashboard-preview.png" alt="Agent Gateway 实时遥测仪表盘" width="100%" />
+  <img src="assets/dashboard-preview.png" alt="Agent Ratchet 实时遥测仪表盘" width="100%" />
 </p>

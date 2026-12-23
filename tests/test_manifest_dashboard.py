@@ -37,6 +37,6 @@ def test_dashboard_html_output(tmp_path: Path) -> None:
     out = generate_dashboard(ledger, router, tmp_path / "report.html")
     assert out.exists()
     content = out.read_text(encoding="utf-8")
-    assert "Agent Gateway" in content
+    assert "Agent Ratchet" in content
     assert "AUDIT PASS" in content
     assert "TASK_STATE_COMPLETED" in content

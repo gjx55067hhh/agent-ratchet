@@ -5,7 +5,7 @@ Agents default to raw `spawn` because `spawn("do X")` takes 1 call with zero fla
 whereas external pools historically required 5-9 manual steps (`--kind`, `--needs`,
 taskbook assembly, manifest, collection, logging). PromptClassifier infers `kind`,
 `needs`, `pack`, and candidate pools directly from a plain prompt so
-`agent-gateway run "<prompt>"` and MCP `dispatch_run(prompt)` take 1 call.
+`agent-ratchet run "<prompt>"` and MCP `dispatch_run(prompt)` take 1 call.
 """
 
 from __future__ import annotations

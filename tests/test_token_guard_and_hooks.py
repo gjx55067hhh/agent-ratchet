@@ -116,7 +116,7 @@ def test_pre_spawn_guard_hook_blocks_bare_spawn_and_penalizes_denominator(tmp_pa
     assert bare_proc.returncode == 2
     err_payload = json.loads(bare_proc.stderr)
     assert err_payload["code"] == "BARE_SPAWN_BLOCKED"
-    assert "agent-gateway run" in err_payload["message"]
+    assert "agent-ratchet run" in err_payload["message"]
 
     # Denominator now includes the blocked bare spawn: 2 / (2 + 1) = 66.7%
     share = ledger.true_non_subagent_share()

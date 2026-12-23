@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
-  {name = "Agent Gateway Contributors"}
+  {name = "Agent Ratchet Contributors"}
 ]
 keywords = ["ai-agents", "multi-agent", "routing", "a2a", "mcp", "orchestration", "wip-limits"]
 classifiers = [
@@ -35,9 +35,9 @@ agent-gateway = "dispatch_gateway.cli:main"
 dispatch-gateway = "dispatch_gateway.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/gjx55067hhh/agent-gateway"
-Repository = "https://github.com/gjx55067hhh/agent-gateway"
-Issues = "https://github.com/gjx55067hhh/agent-gateway/issues"
+Homepage = "https://github.com/gjx55067hhh/agent-ratchet"
+Repository = "https://github.com/gjx55067hhh/agent-ratchet"
+Issues = "https://github.com/gjx55067hhh/agent-ratchet/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

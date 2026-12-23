@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Agent Gateway are documented in this file.
+All notable changes to Agent Ratchet are documented in this file.
 
 ## [0.2.1] - 2026-12-23
 
@@ -25,7 +25,7 @@ All notable changes to Agent Gateway are documented in this file.
 - **Physical Spawn Interception (`TokenGuard` + Hooks)**:
   - Added `src/dispatch_gateway/token_guard.py` issuing HMAC-SHA256 signed, ledger-bound, single-use `dispatch_token`s (`dg_tok_<payload>.<sig>`) exclusively for gateway-approved `subagent` routes (using `DISPATCH_GATEWAY_SECRET` or auto-created `0600` local secret file).
   - Added `bare_spawns` persistence (`bare-spawns.jsonl`) and `Ledger.true_non_subagent_share(window=...)` so every bare spawn immediately penalizes the rolling denominator.
-  - Added CLI commands `agent-gateway verify-token` and `agent-gateway record-bare-spawn`.
+  - Added CLI commands `agent-ratchet verify-token` and `agent-ratchet record-bare-spawn`.
   - Added drop-in enforcement shims `examples/hooks/pre_spawn_guard.py` (`PreToolUse` hook exiting with code `2`) and `examples/hooks/mcp_spawn_proxy.py` (JSON-RPC 2.0 MCP proxy).
 - **Anti-Gaming Routing Weights & 50% `RatchetGate`**:
   - Added `RatchetGate` in `gates.py` hard-blocking new `subagent` dispatches (`RATCHET_GATE_BLOCKED`) whenever `true_non_subagent_share` drops below 50% without a mechanically verified override.
@@ -35,7 +35,7 @@ All notable changes to Agent Gateway are documented in this file.
   - Added canonical template-fingerprint deduplication (`OVERRIDE_TEMPLATE_REUSE_BLOCKED` after >2 reuses in 24h) and stale-date rejection (`OVERRIDE_STALE_REASON`), surfaced in `dashboard.py`.
 - **Zero-Friction 1-Call UX (`PromptClassifier` + MCP `dispatch_run`)**:
   - Added `src/dispatch_gateway/classifier.py` (zero-LLM deterministic EN+ZH prompt classifier with `explain()` trace).
-  - Upgraded `agent-gateway run "<prompt>"` to require zero flags (`--kind`, `--needs`, `--title` all auto-inferred).
+  - Upgraded `agent-ratchet run "<prompt>"` to require zero flags (`--kind`, `--needs`, `--title` all auto-inferred).
   - Upgraded MCP server with 1-call `dispatch_run`, `dispatch_verify_token`, and `dispatch_status` tools (8 tools total).
 - **4-Stage Empirical Benchmarks & Red-Tests**:
   - Expanded `benchmarks/PILOT_REPORT.md` and `assets/benchmark-friction.png` to cover all 4 empirical field stages (98.2% -> 70.0% -> 26.7% -> 16.5% true share -> v0.2.0 fixes).

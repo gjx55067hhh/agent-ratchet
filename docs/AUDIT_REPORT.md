@@ -1,4 +1,4 @@
-# Multi-Layer Audit Report — Agent Gateway v0.2.1
+# Multi-Layer Audit Report — Agent Ratchet v0.2.1
 
 **Audit Date**: 2026-12-23 (UTC+8)
 **Target Version**: `0.2.1`

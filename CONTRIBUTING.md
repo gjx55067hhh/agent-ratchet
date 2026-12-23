@@ -1,6 +1,6 @@
-# Contributing to Agent Gateway
+# Contributing to Agent Ratchet
 
-Thank you for your interest in contributing to **Agent Gateway**!
+Thank you for your interest in contributing to **Agent Ratchet**!
 
 ## Core Engineering Principles
 
@@ -12,12 +12,12 @@ Thank you for your interest in contributing to **Agent Gateway**!
 ## Local Development
 
 ```bash
-git clone https://github.com/gjx55067hhh/agent-gateway.git
-cd agent-gateway
+git clone https://github.com/gjx55067hhh/agent-ratchet.git
+cd agent-ratchet
 pip install -e ".[dev]"
 pytest -v
-agent-gateway self-test
-agent-gateway demo --out /tmp/demo.html
+agent-ratchet self-test
+agent-ratchet demo --out /tmp/demo.html
 ```
 
 ## Adding a New Pool Plugin
@@ -30,6 +30,6 @@ agent-gateway demo --out /tmp/demo.html
 ## Pull Request Checklist
 
 - [ ] `pytest -v` passes with 100% green tests
-- [ ] `agent-gateway self-test` exits 0
+- [ ] `agent-ratchet self-test` exits 0
 - [ ] No hardcoded IPs, credentials, private URLs, or personal paths
 - [ ] Docs updated (`README.md`, `README.zh-CN.md`, or `docs/`) where relevant

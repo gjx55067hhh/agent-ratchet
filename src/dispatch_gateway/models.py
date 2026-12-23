@@ -1,4 +1,4 @@
-"""Core data models for Agent Gateway."""
+"""Core data models for Agent Ratchet."""
 
 from __future__ import annotations
 

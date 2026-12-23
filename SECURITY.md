@@ -15,7 +15,7 @@
 ## Reporting a Vulnerability
 
 Please **do not** open a public GitHub issue for security vulnerabilities.
-Instead, use GitHub Security Advisories on `https://github.com/gjx55067hhh/agent-gateway/security/advisories/new` with:
+Instead, use GitHub Security Advisories on `https://github.com/gjx55067hhh/agent-ratchet/security/advisories/new` with:
 - A clear description of the vulnerability and reproduction steps
 - Affected module(s) and Python version
 - Potential impact and any suggested remediation

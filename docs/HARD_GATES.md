@@ -1,6 +1,6 @@
 # Hard Gates & Security Invariants (v0.2.1)
 
-Every hard gate in Agent Gateway exists because soft written rules failed in real production runs.
+Every hard gate in Agent Ratchet exists because soft written rules failed in real production runs.
 
 | # | Gate / Mechanism | Module | Trigger Condition | Rejection Code / Behavior |
 | :-: | :--- | :--- | :--- | :--- |

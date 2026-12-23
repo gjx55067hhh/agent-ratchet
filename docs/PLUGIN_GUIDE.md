@@ -1,6 +1,6 @@
 # PoolAdapter Plugin Guide
 
-Agent Gateway separates its zero-dependency core (`router`, `gates`, `ledger`, `manifest`) from execution transports via the `PoolAdapter` interface in `src/dispatch_gateway/pools/base.py`.
+Agent Ratchet separates its zero-dependency core (`router`, `gates`, `ledger`, `manifest`) from execution transports via the `PoolAdapter` interface in `src/dispatch_gateway/pools/base.py`.
 
 ## The `PoolAdapter` Contract
 

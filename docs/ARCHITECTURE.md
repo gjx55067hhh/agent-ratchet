@@ -1,6 +1,6 @@
 # Architecture Overview (v0.2.1)
 
-Agent Gateway is structured as a zero-dependency Python package that reverses operational friction between host subagents and external resource pools while physically closing every bypass vector observed in production.
+Agent Ratchet is structured as a zero-dependency Python package that reverses operational friction between host subagents and external resource pools while physically closing every bypass vector observed in production.
 
 ## End-to-End Request Lifecycle
 

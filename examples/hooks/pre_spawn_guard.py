@@ -76,8 +76,8 @@ def evaluate_hook_payload(
             "tool_name": tool_name,
             "message": (
                 "Blocked bare spawn: raw subagent spawn requires a single-use dispatch_token "
-                "issued by Agent Gateway. Use 1-call dispatch instead: "
-                'agent-gateway run "<your task prompt>" or MCP tool dispatch_run(prompt="...").'
+                "issued by Agent Ratchet. Use 1-call dispatch instead: "
+                'agent-ratchet run "<your task prompt>" or MCP tool dispatch_run(prompt="...").'
             ),
         }
 
@@ -96,7 +96,7 @@ def evaluate_hook_payload(
             "tool_name": tool_name,
             "message": (
                 f"Blocked spawn ({res.code}): {res.detail}. "
-                'Route through agent-gateway run "<prompt>" or MCP dispatch_run instead.'
+                'Route through agent-ratchet run "<prompt>" or MCP dispatch_run instead.'
             ),
         }
 

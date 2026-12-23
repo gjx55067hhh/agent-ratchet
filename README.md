@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Agent Gateway Banner" width="100%" />
+  <img src="assets/banner.png" alt="Agent Ratchet Banner" width="100%" />
 </p>
 
-<h1 align="center">Agent Gateway</h1>
+<h1 align="center">Agent Ratchet</h1>
 
 <p align="center">
   <strong>Friction-reversing multi-pool dispatch gateway for AI agents — <code>TokenGuard</code> spawn gating, 50% <code>RatchetGate</code>, mechanical <code>OverrideVerifier</code>, Little's Law WIP caps, A2A ledger, and 1-call zero-flag UX.</strong>
@@ -18,7 +18,7 @@
 
 ---
 
-## Why Agent Gateway?
+## Why Agent Ratchet?
 
 When an AI agent can call a raw `spawn` tool in **1 step**, while calling an external API, remote SSH worker, git worktree, browser, or peer agent takes **5–9 steps**, **friction beats written rules every time**.
 
@@ -46,7 +46,7 @@ When an AI agent can call a raw `spawn` tool in **1 step**, while calling an ext
 | **44 bare spawns** bypassed raw `spawn` | **`TokenGuard` Spawn Gating**: HMAC-SHA256 signed, ledger-bound, single-use `dispatch_token` (`dg_tok_<payload>.<sig>`) issued ONLY for approved `subagent` routes; drop-in `PreToolUse` hook (exit `2`) & MCP proxy block bare spawns and record them in `bare-spawns.jsonl` *(see Deployment Prerequisite below)* | `token_guard.py`, `ledger.py`, `examples/hooks/pre_spawn_guard.py`, `examples/hooks/mcp_spawn_proxy.py` |
 | **19/53 forced `subagent`** via `kind`/`needs` gaming | **50% `RatchetGate` + Anti-Gaming Router**: hard-blocks new `subagent` dispatches (`RATCHET_GATE_BLOCKED`) whenever `true_non_subagent_share` < 50%; dynamic subagent score penalty above 40%; `INVALID_KIND` & `needs`-gaming penalties | `gates.py`, `router.py` |
 | **Templated / fake outage overrides** reused all day | **Mechanical `OverrideVerifier`**: verifies outage claims against a recent cooldown receipt (15m TTL) or live `pool.health()` probe (`OVERRIDE_POOL_ACTUALLY_HEALTHY` if healthy); 24h canonical template dedup (`OVERRIDE_TEMPLATE_REUSE_BLOCKED`) & stale-date block | `override_verifier.py`, `dashboard.py` |
-| **5–9 step external pool friction** vs. 1-call `spawn` | **Zero-Flag 1-Call UX**: zero-LLM deterministic EN+ZH `PromptClassifier` (including Chinese short commands like `修这个bug` / `修复登录报错`) powers `agent-gateway run "<prompt>"` and 1-call MCP `dispatch_run(prompt="...")` | `classifier.py`, `cli.py`, `adapters/mcp_server.py` |
+| **5–9 step external pool friction** vs. 1-call `spawn` | **Zero-Flag 1-Call UX**: zero-LLM deterministic EN+ZH `PromptClassifier` (including Chinese short commands like `修这个bug` / `修复登录报错`) powers `agent-ratchet run "<prompt>"` and 1-call MCP `dispatch_run(prompt="...")` | `classifier.py`, `cli.py`, `adapters/mcp_server.py` |
 
 ### `TokenGuard` Deployment Prerequisite
 
@@ -59,17 +59,17 @@ When an AI agent can call a raw `spawn` tool in **1 step**, while calling an ext
 
 ```bash
 # 1. Install (Python >= 3.10, zero runtime dependencies)
-pip install -e .
+pip install agent-ratchet
 
 # 2. Run the 10-task zero-key simulation + generate standalone HTML dashboard
-agent-gateway demo --out examples/demo_report.html
+agent-ratchet demo --out examples/demo_report.html
 
 # 3. Run the 1-call zero-flag CLI in demo/mock mode (explicit --allow-mock opt-in required)
-agent-gateway run --allow-mock "Fetch 20 product pages and extract pricing" --json
-agent-gateway run --allow-mock "修这个bug" --json
+agent-ratchet run --allow-mock "Fetch 20 product pages and extract pricing" --json
+agent-ratchet run --allow-mock "修这个bug" --json
 
 # 4. Run the built-in end-to-end self-test
-agent-gateway self-test
+agent-ratchet self-test
 ```
 
 > **Production Safety Guard (`MockPoolAdapter`)**: `MockPoolAdapter.health()` always reports healthy. In v0.2.1, `MockPoolAdapter` is **disabled by default** in non-demo / production runtime modes so it cannot silently break `OverrideVerifier`. Opt in explicitly only for offline demos or tests via `allow_mock=True`, `--allow-mock`, or `DISPATCH_GATEWAY_ALLOW_MOCK=1` (which emits a `RuntimeWarning` and `stderr` notice).
@@ -85,7 +85,7 @@ echo '{"tool_name": "spawn", "tool_input": {"prompt": "bypass gateway"}}' | \
 ### 1-Call MCP Server (8 Tools)
 
 ```bash
-agent-gateway mcp-serve --state-dir .dg-state
+agent-ratchet mcp-serve --state-dir .dg-state
 ```
 
 Exposed MCP tools: `dispatch_run`, `dispatch_verify_token`, `dispatch_status`, `gateway_route`, `gateway_run`, `gateway_manifest`, `gateway_audit`, `gateway_wip`.
@@ -109,7 +109,7 @@ Before deploying real pools in production, wire in the following environment-spe
 ## Live Telemetry Dashboard
 
 <p align="center">
-  <img src="assets/dashboard-preview.png" alt="Agent Gateway Telemetry Dashboard" width="100%" />
+  <img src="assets/dashboard-preview.png" alt="Agent Ratchet Telemetry Dashboard" width="100%" />
 </p>
 
 See `examples/demo_report.html` for an interactive standalone static report (zero external CDN or JS dependencies), surfacing true non-subagent share, 50% `RatchetGate` state, `OverrideVerifier` audit counts, bare-spawn blocks, Little's Law WIP watermarks, and A2A Task state transitions.

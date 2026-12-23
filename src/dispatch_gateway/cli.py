@@ -1,4 +1,4 @@
-"""Command-line interface for Agent Gateway."""
+"""Command-line interface for Agent Ratchet."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     cfg, ledger, router, guard = _make_runtime(args)
     prompt = (args.prompt or args.prompt_pos or "").strip()
     if not prompt:
-        print('FAIL: Provide a prompt either positionally (agent-gateway run "<prompt>") or via --prompt')
+        print('FAIL: Provide a prompt either positionally (agent-ratchet run "<prompt>") or via --prompt')
         return 2
 
     classifier = PromptClassifier()
@@ -310,11 +310,11 @@ def cmd_dashboard(args: argparse.Namespace) -> int:
 def cmd_friction(_args: argparse.Namespace) -> int:
     rows = [
         ("subagent", "1 step (bare spawn)", "TokenGuard + RatchetGate", "Physical gate enforced"),
-        ("api", "6 steps (select/call/save/log)", '1 call (agent-gateway run "...")', "6x -> 1x (zero flags)"),
-        ("remote", "8 steps (brief/ssh/run/poll/log)", '1 call (agent-gateway run "...")', "8x -> 1x (zero flags)"),
-        ("worktree", "9 steps (wt/brief/dispatch/poll)", '1 call (agent-gateway run "...")', "9x -> 1x (zero flags)"),
-        ("browser", "5 steps (prep/cdp/check/log)", '1 call (agent-gateway run "...")', "5x -> 1x (zero flags)"),
-        ("peer", "5 steps (format/bus/wait/log)", '1 call (agent-gateway run "...")', "5x -> 1x (zero flags)"),
+        ("api", "6 steps (select/call/save/log)", '1 call (agent-ratchet run "...")', "6x -> 1x (zero flags)"),
+        ("remote", "8 steps (brief/ssh/run/poll/log)", '1 call (agent-ratchet run "...")', "8x -> 1x (zero flags)"),
+        ("worktree", "9 steps (wt/brief/dispatch/poll)", '1 call (agent-ratchet run "...")', "9x -> 1x (zero flags)"),
+        ("browser", "5 steps (prep/cdp/check/log)", '1 call (agent-ratchet run "...")', "5x -> 1x (zero flags)"),
+        ("peer", "5 steps (format/bus/wait/log)", '1 call (agent-ratchet run "...")', "5x -> 1x (zero flags)"),
     ]
     print(f"{'Pool':<10} | {'Legacy Path':<32} | {'Gateway v0.2 Path':<36} | {'Friction Shift'}")
     print("-" * 106)
@@ -550,7 +550,7 @@ def cmd_mcp_serve(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="agent-gateway", description="Multi-pool AI agent dispatch gateway")
+    p = argparse.ArgumentParser(prog="agent-ratchet", description="Multi-pool AI agent dispatch gateway")
     p.add_argument("--config-dir", default=None, help="Directory containing deployments.json / wip.json / packs.json")
     p.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR), help="State directory for ledger, cooldowns, manifests")
     p.add_argument("--ledger", default=None, help="Explicit path to dispatch-ledger.jsonl")

@@ -1,4 +1,4 @@
-"""Agent Gateway — friction-reversing multi-pool router for AI agents."""
+"""Agent Ratchet — friction-reversing multi-pool router for AI agents."""
 
 from dispatch_gateway.classifier import ClassificationResult, PromptClassifier
 from dispatch_gateway.config import GatewayConfig, load_config

@@ -4,7 +4,7 @@
 Update `src/dispatch_gateway/router.py` to include per-deployment latency_s in score diagnostics and verify via unit tests.
 
 ## Done Criteria
-`pytest -v tests/test_router.py` passes with exit 0 and JSON output from `agent-gateway route --kind audit --needs independent --json` includes `latency_s`.
+`pytest -v tests/test_router.py` passes with exit 0 and JSON output from `agent-ratchet route --kind audit --needs independent --json` includes `latency_s`.
 
 ## Output
 Updated `src/dispatch_gateway/router.py` + passing test log.

@@ -64,7 +64,7 @@ def test_mcp_server_initialize_list_and_call(tmp_path: Path) -> None:
     srv = McpServer(cfg, ledger_path=tmp_path / "ledger.jsonl", state_path=tmp_path / "state.json")
 
     r_init = srv.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
-    assert r_init["result"]["serverInfo"]["name"] == "agent-gateway"
+    assert r_init["result"]["serverInfo"]["name"] == "agent-ratchet"
 
     r_list = srv.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     tool_names = [t["name"] for t in r_list["result"]["tools"]]

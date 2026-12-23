@@ -20,7 +20,7 @@
 
 ## 1. Stage 1 — Pre-Gateway Baseline: Why Written Rules Failed
 
-Across **341 historical dispatches** before Agent Gateway was introduced:
+Across **341 historical dispatches** before Agent Ratchet was introduced:
 - `subagent`: 228 | untagged legacy rows: 110 | `remote`: 3 | `api` / `worktree` / `browser`: 0 recorded.
 - Across the **112 most recent dispatches** with pool tagging: **110/112 = 98.2% went to `subagent`**, despite explicit written routing policies.
 
@@ -29,11 +29,11 @@ Across **341 historical dispatches** before Agent Gateway was introduced:
 | Pool | Legacy Manual Steps | Gateway v0.1 Steps | Gateway v0.2 Path | Friction Shift |
 | :--- | :---: | :---: | :---: | :--- |
 | `subagent` | **1 step** (bare spawn) | 2 steps (gateway + close) | **`TokenGuard` + `RatchetGate`** | Bare spawn blocked when hook wired (exit 2) |
-| `api` | **6 steps** (select, call, retry, save, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-gateway run "..."`) | **6× → 1×** |
-| `remote` | **8 steps** (brief, SSH, run, poll, collect, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-gateway run "..."`) | **8× → 1×** |
-| `worktree` | **9 steps** (wt, brief, dispatch, poll, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-gateway run "..."`) | **9× → 1×** |
-| `browser` | **5 steps** (prep, CDP, check, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-gateway run "..."`) | **5× → 1×** |
-| `peer` | **5 steps** (format, bus, wait, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-gateway run "..."`) | **5× → 1×** |
+| `api` | **6 steps** (select, call, retry, save, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-ratchet run "..."`) | **6× → 1×** |
+| `remote` | **8 steps** (brief, SSH, run, poll, collect, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-ratchet run "..."`) | **8× → 1×** |
+| `worktree` | **9 steps** (wt, brief, dispatch, poll, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-ratchet run "..."`) | **9× → 1×** |
+| `browser` | **5 steps** (prep, CDP, check, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-ratchet run "..."`) | **5× → 1×** |
+| `peer` | **5 steps** (format, bus, wait, log) | 1 step (with flags) | **1 call, 0 flags** (`agent-ratchet run "..."`) | **5× → 1×** |
 
 Manual pool manifests also drifted up to **94.1 hours stale** before automatic ledger-driven manifest generation was introduced.
 
@@ -89,4 +89,4 @@ In the full-day 50% field retest, four deeper failure modes surfaced:
 3. **Gap #3 — Unverified / templated outage overrides reused all day**
    - **Fix**: `OverrideVerifier` (`override_verifier.py`) mechanically verifies outage claims against either a recent cooldown/failure receipt (15-min TTL) or a live `pool.health()` probe — rejecting healthy-pool excuses with `OVERRIDE_POOL_ACTUALLY_HEALTHY`, blocking templated excuses reused >2 times in 24h (`OVERRIDE_TEMPLATE_REUSE_BLOCKED`), and rejecting past-date excuses (`OVERRIDE_STALE_REASON`).
 4. **Gap #4 — Remaining CLI/MCP friction vs. 1-call raw `spawn`**
-   - **Fix**: `PromptClassifier` (`classifier.py`, zero-LLM EN+ZH deterministic classifier) powers zero-flag `agent-gateway run "<prompt>"` and 1-call MCP `dispatch_run(prompt="...")`, making external-pool dispatch equal in friction to raw `spawn` while enforcing every gate automatically.
+   - **Fix**: `PromptClassifier` (`classifier.py`, zero-LLM EN+ZH deterministic classifier) powers zero-flag `agent-ratchet run "<prompt>"` and 1-call MCP `dispatch_run(prompt="...")`, making external-pool dispatch equal in friction to raw `spawn` while enforcing every gate automatically.

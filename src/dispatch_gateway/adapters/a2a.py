@@ -11,7 +11,7 @@ from dispatch_gateway.models import VALID_KINDS, VALID_POOLS
 def build_agent_card(
     config: GatewayConfig,
     *,
-    name: str = "Agent Gateway",
+    name: str = "Agent Ratchet",
     url: str = "http://localhost:8765",
     version: str = "0.1.0",
 ) -> dict[str, Any]:

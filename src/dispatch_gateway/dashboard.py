@@ -28,7 +28,7 @@ def generate_dashboard(
     *,
     bare_spawns: int = 0,
     gate_events: list[dict[str, str]] | None = None,
-    title: str = "Agent Gateway v0.2.1 — Live Multi-Pool Telemetry",
+    title: str = "Agent Ratchet v0.2.1 — Live Multi-Pool Telemetry",
 ) -> Path:
     """Render a self-contained dark-mode HTML telemetry report."""
     rows = ledger.load()
@@ -315,7 +315,7 @@ def generate_dashboard(
     </table>
   </div>
 
-  <div class="footer">Agent Gateway v0.2.1 · Standalone static telemetry report</div>
+  <div class="footer">Agent Ratchet v0.2.1 · Standalone static telemetry report</div>
 </body>
 </html>
 """

@@ -10,7 +10,7 @@ A clear and concise description of what happened.
 
 ## Reproduction steps
 ```bash
-agent-gateway route --kind ... --needs ...
+agent-ratchet route --kind ... --needs ...
 ```
 
 ## Expected behavior
@@ -19,4 +19,4 @@ What you expected to happen.
 ## Environment
 - Python version:
 - OS:
-- `agent-gateway` version:
+- `agent-ratchet` version:

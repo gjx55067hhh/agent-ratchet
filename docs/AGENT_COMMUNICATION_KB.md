@@ -1,6 +1,6 @@
 # Agent Communication Protocol Knowledge Base
 
-This document aligns Agent Gateway's five-pool architecture with current open agent interoperability standards (reviewed December 2026).
+This document aligns Agent Ratchet's five-pool architecture with current open agent interoperability standards (reviewed December 2026).
 
 ## Six Practical Connection Mechanisms
 
@@ -13,7 +13,7 @@ This document aligns Agent Gateway's five-pool architecture with current open ag
 
 ## Open Protocol Landscape (Primary Sources)
 
-| Protocol | Steward | Scope | Transport & Primitives | Alignment in Agent Gateway |
+| Protocol | Steward | Scope | Transport & Primitives | Alignment in Agent Ratchet |
 | :--- | :--- | :--- | :--- | :--- |
 | **A2A** (Agent2Agent, v1.0) | Linux Foundation (orig. Google) | Agent-to-agent opaque peer delegation | `/.well-known/agent-card.json`, `Task` / `Message` / `Part` / `Artifact`, JSON-RPC / gRPC / HTTP+JSON | **Adopted**: `ledger.py` maps directly to A2A Task states (`SUBMITTED` -> `WORKING` -> `COMPLETED` + `Artifact`); `adapters/a2a.py` exports Agent Card |
 | **MCP** (Model Context Protocol) | AAIF (orig. Anthropic) | Host-to-tool / resource / prompt connectivity | JSON-RPC 2.0 over stdio or Streamable HTTP | **Adopted**: `adapters/mcp_server.py` exposes 5 gateway operations as stateless MCP tools; complementary to A2A |
