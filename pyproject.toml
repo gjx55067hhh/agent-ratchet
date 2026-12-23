@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-gateway"
+name = "agent-ratchet"
 version = "0.2.1"
 description = "Friction-reversing multi-pool dispatch gateway for AI agents — equal-weight routing, hard gates, Little's Law WIP caps, A2A ledger, and MCP/A2A adapters."
 readme = "README.md"
@@ -30,6 +30,7 @@ dependencies = []
 dev = ["pytest>=8.0"]
 
 [project.scripts]
+agent-ratchet = "dispatch_gateway.cli:main"
 agent-gateway = "dispatch_gateway.cli:main"
 dispatch-gateway = "dispatch_gateway.cli:main"
 
